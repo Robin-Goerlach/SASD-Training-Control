@@ -2,7 +2,9 @@
 // Purpose: Manual composition root without adding a DI container package for phase 1.
 // Date: 2026-07-03
 
+using Sasd.TrainingControl.App.Services;
 using Sasd.TrainingControl.App.ViewModels;
+using Sasd.TrainingControl.App.Views;
 using Sasd.TrainingControl.Application.Courses;
 using Sasd.TrainingControl.Infrastructure.Logging;
 using Sasd.TrainingControl.Infrastructure.Paths;
@@ -27,7 +29,8 @@ public sealed class AppBootstrapper
         var courseService = new CourseService(repository, logger);
         await new SampleDataSeeder(courseService).SeedIfEmptyAsync(cancellationToken).ConfigureAwait(true);
 
-        var viewModel = new MainWindowViewModel(courseService, paths, logger);
+        var messages = new WpfUserMessageService();
+        var viewModel = new MainWindowViewModel(courseService, paths, logger, messages);
         await viewModel.LoadAsync(cancellationToken).ConfigureAwait(true);
         return new MainWindow(viewModel);
     }

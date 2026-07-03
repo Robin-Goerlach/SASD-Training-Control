@@ -1,0 +1,139 @@
+<Window x:Class="Sasd.TrainingControl.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SASD-Training-Control" Height="820" Width="1320" MinHeight="720" MinWidth="1100"
+        Background="#F5F7FA">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{StaticResource SasdSidebar}" Padding="22">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="SASD" Foreground="#4DA3FF" FontSize="30" FontWeight="Bold" />
+                    <TextBlock Text="Training-Control" Foreground="#B5D8FF" FontSize="15" Margin="0,0,0,30" />
+                    <TextBlock Text="Dashboard" Foreground="White" FontWeight="SemiBold" Margin="0,10" />
+                    <TextBlock Text="Courses" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Providers" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Skills" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Projects" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Applications" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Links" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Notes" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Certificates" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Tasks" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Reports" Foreground="White" Margin="0,10" />
+                    <TextBlock Text="Imports / Exports" Foreground="White" Margin="0,10" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock Text="Data Source" Foreground="#9DB4C9" />
+                    <TextBlock Text="SQLite / Local" Foreground="White" FontWeight="SemiBold" />
+                    <TextBlock Text="v0.1.0" Foreground="#9DB4C9" Margin="0,20,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" Margin="0,0,0,18">
+                <TextBlock Text="Dashboard" FontSize="26" FontWeight="SemiBold" DockPanel.Dock="Left" />
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Padding="16,8" Margin="0,0,8,0" />
+                    <Button Content="Quick Add Course" Command="{Binding QuickAddCourseCommand}" Padding="16,8" />
+                </StackPanel>
+            </DockPanel>
+
+            <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,18">
+                <Border Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <StackPanel>
+                        <TextBlock Text="Courses" Foreground="#5B6B7B" />
+                        <TextBlock Text="{Binding Summary.CourseCount}" FontSize="34" FontWeight="SemiBold" />
+                        <TextBlock Text="tracked locally" />
+                    </StackPanel>
+                </Border>
+                <Border Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <StackPanel>
+                        <TextBlock Text="In Progress" Foreground="#5B6B7B" />
+                        <TextBlock Text="{Binding Summary.InProgressCount}" FontSize="34" FontWeight="SemiBold" />
+                        <TextBlock Text="active learning" />
+                    </StackPanel>
+                </Border>
+                <Border Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <StackPanel>
+                        <TextBlock Text="Completed" Foreground="#5B6B7B" />
+                        <TextBlock Text="{Binding Summary.CompletedCount}" FontSize="34" FontWeight="SemiBold" />
+                        <TextBlock Text="finished courses" />
+                    </StackPanel>
+                </Border>
+                <Border Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <StackPanel>
+                        <TextBlock Text="Hours" Foreground="#5B6B7B" />
+                        <TextBlock Text="{Binding Summary.LoggedHours}" FontSize="34" FontWeight="SemiBold" />
+                        <TextBlock Text="logged learning" />
+                    </StackPanel>
+                </Border>
+                <Border Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <StackPanel>
+                        <TextBlock Text="High Priority" Foreground="#5B6B7B" />
+                        <TextBlock Text="{Binding Summary.HighPriorityCount}" FontSize="34" FontWeight="SemiBold" />
+                        <TextBlock Text="job/project relevant" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Margin="6" Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Recent Courses" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,14" />
+                        <DataGrid ItemsSource="{Binding Courses}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Course" Binding="{Binding Title}" Width="2*" />
+                                <DataGridTextColumn Header="Provider" Binding="{Binding Provider}" Width="*" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" />
+                                <DataGridTextColumn Header="Priority" Binding="{Binding Priority}" Width="*" />
+                                <DataGridTextColumn Header="Progress" Binding="{Binding Progress}" Width="*" />
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="6">
+                    <Border Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Next Implementation Steps" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                            <TextBlock Text="• Course editor dialog" Margin="0,4" />
+                            <TextBlock Text="• Link and note management" Margin="0,4" />
+                            <TextBlock Text="• Certificate attachment workflow" Margin="0,4" />
+                            <TextBlock Text="• Project and application relations" Margin="0,4" />
+                            <TextBlock Text="• Markdown/CSV/JSON reports" Margin="0,4" />
+                        </StackPanel>
+                    </Border>
+                    <Border Padding="18" Background="White" BorderBrush="{StaticResource SasdPanelBorder}" BorderThickness="1" CornerRadius="9">
+                        <StackPanel>
+                            <TextBlock Text="Local Data Standard" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+                            <TextBlock Text="%LocalAppData%\SASD-GmbH\SASD-Training-Control" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding DatabasePath}" Foreground="#5B6B7B" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Grid.Row="3" Text="{Binding StatusMessage}" Margin="6,12,0,0" Foreground="#4B5B6B" />
+        </Grid>
+    </Grid>
+</Window>

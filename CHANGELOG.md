@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.1.2 - 2026-07-03
+
+### Fixed
+
+- Hardened WPF namespace handling to avoid `Application` namespace/type collisions.
+- Moved `MainWindow` into `Sasd.TrainingControl.App.Views`.
+- Updated `MainWindow.xaml` `x:Class` to `Sasd.TrainingControl.App.Views.MainWindow`.
+- Added explicit WPF aliases for `System.Windows.Application` and `System.Windows.Window`.
+- Removed the unnecessary Infrastructure project reference from `Application.Tests`.
+
+### Added
+
+- Added `WpfUserMessageService` as the WPF implementation of `IUserMessageService`.
+- Added `scripts/audit_wpf_namespace_safety.ps1` and `.sh`.
+- Build scripts now run WPF namespace and AppData audits before restore/build.
+- Added `docs/architecture/080_WPF_Namespace_Safety.md`.
+
+
+## 2026-07-03 - Build fix 0.1.1
+
+### Fixed
+- Resolved WPF namespace conflict in `App.xaml.cs` by aliasing `System.Windows.Application`.
+- Added missing infrastructure project reference to `Sasd.TrainingControl.Application.Tests` for local AppData path tests.
+
+
 ## 0.1.0-codebase-draft - 2026-07-03
 
 ### Added

@@ -11,7 +11,7 @@ This repository contains the initial C#/.NET codebase for the application. It is
 Implemented in the first codebase:
 
 - Visual Studio solution for .NET 8
-- WPF desktop application shell
+- WPF desktop application shell with explicit namespace-safety rules
 - CLI diagnostics tool with standardized console output
 - Domain model for courses, providers, skills, notes, links, certificates, projects, job applications and learning tasks
 - Application service layer for courses
@@ -22,7 +22,7 @@ Implemented in the first codebase:
 - JSON export service skeleton
 - sample data seeder
 - xUnit test projects
-- build, test and AppData-audit scripts
+- build, test, AppData-audit and WPF namespace-safety scripts
 
 ## Architecture
 
@@ -33,7 +33,7 @@ src/
   Sasd.TrainingControl.Domain          # Entities, enums, validation, result type
   Sasd.TrainingControl.Application     # Use cases, repository interfaces, DTOs, abstractions
   Sasd.TrainingControl.Infrastructure  # SQLite, paths, logging, backup, export, seed data
-  Sasd.TrainingControl.App             # WPF desktop UI
+  Sasd.TrainingControl.App             # WPF desktop UI, Views, ViewModels, WPF services
   Sasd.TrainingControl.Cli             # CLI diagnostics and maintenance commands
 
 tests/
@@ -80,6 +80,7 @@ Or use the scripts:
 .\scripts\build.ps1
 .\scripts\test.ps1
 .\scripts\audit_appdata_paths.ps1
+.\scripts\audit_wpf_namespace_safety.ps1
 ```
 
 On Linux/macOS the non-WPF projects and tests can be inspected, but the WPF app targets Windows:
@@ -88,6 +89,7 @@ On Linux/macOS the non-WPF projects and tests can be inspected, but the WPF app 
 ./scripts/build.sh
 ./scripts/test.sh
 ./scripts/audit_appdata_paths.sh
+./scripts/audit_wpf_namespace_safety.sh
 ```
 
 ## CLI
@@ -110,6 +112,7 @@ The codebase was designed from patterns already used or planned in SASD reposito
 The current repository intentionally rebuilds the required pieces in a clean, product-specific way instead of copying files blindly. See:
 
 - `docs/architecture/070_Source_Repository_Reuse_Review.md`
+- `docs/architecture/080_WPF_Namespace_Safety.md`
 
 ## Next implementation steps
 

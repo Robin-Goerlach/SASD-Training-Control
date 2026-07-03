@@ -15,14 +15,16 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly CourseService _courseService;
     private readonly IAppPathService _paths;
     private readonly IAppLogger _logger;
+    private readonly IUserMessageService _messages;
     private string _statusMessage = "Ready";
     private DashboardSummaryDto _summary = new(0, 0, 0, 0, 0, 0);
 
-    public MainWindowViewModel(CourseService courseService, IAppPathService paths, IAppLogger logger)
+    public MainWindowViewModel(CourseService courseService, IAppPathService paths, IAppLogger logger, IUserMessageService messages)
     {
         _courseService = courseService;
         _paths = paths;
         _logger = logger;
+        _messages = messages;
         RefreshCommand = new RelayCommand(_ => LoadAsync());
         QuickAddCourseCommand = new RelayCommand(_ => QuickAddCourseAsync());
     }
@@ -74,6 +76,7 @@ public sealed class MainWindowViewModel : ObservableObject
         {
             StatusMessage = result.Error ?? "Could not create course.";
             _logger.Warning(StatusMessage);
+            _messages.ShowWarning(StatusMessage);
             return;
         }
 

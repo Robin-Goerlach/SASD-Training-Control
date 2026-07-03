@@ -119,3 +119,9 @@ Generated: 2026-07-03
 - `tests/Sasd.TrainingControl.Infrastructure.Tests/AppPathServiceTests.cs`
 - `tests/Sasd.TrainingControl.Infrastructure.Tests/LogRedactorTests.cs`
 - `tests/Sasd.TrainingControl.Infrastructure.Tests/Sasd.TrainingControl.Infrastructure.Tests.csproj`
+
+- `docs/architecture/080_WPF_Namespace_Safety.md` - WPF namespace/type conflict prevention standard.
+- `scripts/audit_wpf_namespace_safety.ps1` - PowerShell audit for WPF namespace safety.
+- `scripts/audit_wpf_namespace_safety.sh` - Bash audit for WPF namespace safety.
+- `src/Sasd.TrainingControl.App/Views/MainWindow.xaml` - main WPF window view.
+- `src/Sasd.TrainingControl.App/Services/WpfUserMessageService.cs` - WPF implementation of user-facing messages.

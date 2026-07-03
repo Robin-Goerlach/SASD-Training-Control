@@ -3,10 +3,12 @@
 // Date: 2026-07-03
 
 using System.Windows;
+using WpfApplication = System.Windows.Application;
+using WpfMessageBox = System.Windows.MessageBox;
 
 namespace Sasd.TrainingControl.App;
 
-public partial class App : Application
+public partial class App : WpfApplication
 {
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -20,7 +22,7 @@ public partial class App : Application
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
+            WpfMessageBox.Show(
                 "SASD-Training-Control could not be started.\n\n" + ex.Message,
                 "Startup error",
                 MessageBoxButton.OK,
