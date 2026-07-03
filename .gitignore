@@ -1,0 +1,37 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+
+# Local application data / generated data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+*.zip
+exports/
+backups/
+logs/
+cache/
+attachments/
+
+# Secrets and local settings
+*.secret.json
+*.local.json
+.env
+.env.*
+!samples/**/*.json
+!docs/**/*.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*.user

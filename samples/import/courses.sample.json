@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "product": "SASD-Training-Control",
+  "createdAtUtc": "2026-07-03T12:00:00Z",
+  "data": {
+    "courses": [
+      {
+        "title": "Linux Performance Monitoring",
+        "providerName": "O'Reilly",
+        "mainUrl": "https://learning.oreilly.com/",
+        "category": "Job Application",
+        "priority": "High",
+        "estimatedHours": 12,
+        "skills": ["Linux", "perf", "ftrace", "strace", "eBPF"]
+      },
+      {
+        "title": "C# 12 and .NET 8 Advanced Topics",
+        "providerName": "LinkedIn Learning",
+        "mainUrl": "https://www.linkedin.com/learning/",
+        "category": "SASD Project",
+        "priority": "High",
+        "estimatedHours": 10,
+        "skills": ["C#", ".NET", "WPF", "Async"]
+      }
+    ]
+  }
+}

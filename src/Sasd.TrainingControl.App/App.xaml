@@ -1,0 +1,9 @@
+<Application x:Class="Sasd.TrainingControl.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="SasdBlue" Color="#1E88E5" />
+        <SolidColorBrush x:Key="SasdSidebar" Color="#102033" />
+        <SolidColorBrush x:Key="SasdPanelBorder" Color="#D7DEE8" />
+    </Application.Resources>
+</Application>
