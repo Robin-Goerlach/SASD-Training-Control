@@ -3,6 +3,10 @@
 # Date: 2026-07-03
 
 $ErrorActionPreference = "Stop"
+
+Write-Host "[INF] Cleaning stale generated files..."
+& "$PSScriptRoot\cleanup_stale_files.ps1"
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 try {

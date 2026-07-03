@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 - 2026-07-03
+
+### Fixed
+
+- Added a defensive compile exclusion for stale `tests/Sasd.TrainingControl.Application.Tests/AppPathServiceTests.cs`.
+- Added cleanup scripts for files left behind when extracting generated ZIP packages over an existing repository.
+- Kept `AppPathServiceTests` in `Sasd.TrainingControl.Infrastructure.Tests`, preserving the architecture rule that Application tests do not depend on Infrastructure.
+
 ## 0.1.2 - 2026-07-03
 
 ### Fixed

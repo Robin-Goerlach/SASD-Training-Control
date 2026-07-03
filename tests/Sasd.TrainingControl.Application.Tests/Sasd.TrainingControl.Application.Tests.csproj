@@ -4,12 +4,31 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
+
+  <!--
+    Safety net for upgrades extracted over an existing working tree.
+
+    AppPathService belongs to the Infrastructure layer and its tests belong to
+    Sasd.TrainingControl.Infrastructure.Tests. In an older generated package this
+    test file was accidentally placed below Application.Tests. Because SDK-style
+    C# projects compile all *.cs files in the project folder by default, an
+    overlay unzip can leave the stale file behind and break the build.
+
+    This explicit exclusion keeps Application.Tests independent from Infrastructure
+    even if the obsolete file is still present locally.
+  -->
+  <ItemGroup>
+    <Compile Remove="AppPathServiceTests.cs" />
+    <None Include="AppPathServiceTests.cs" Condition="Exists('AppPathServiceTests.cs')" Visible="false" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
     <PackageReference Include="xunit" Version="2.8.1" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.1" />
   </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\src\Sasd.TrainingControl.Application\Sasd.TrainingControl.Application.csproj" />
     <ProjectReference Include="..\..\src\Sasd.TrainingControl.Domain\Sasd.TrainingControl.Domain.csproj" />

@@ -125,3 +125,9 @@ Generated: 2026-07-03
 - `scripts/audit_wpf_namespace_safety.sh` - Bash audit for WPF namespace safety.
 - `src/Sasd.TrainingControl.App/Views/MainWindow.xaml` - main WPF window view.
 - `src/Sasd.TrainingControl.App/Services/WpfUserMessageService.cs` - WPF implementation of user-facing messages.
+
+## Build Fix 0.1.3
+
+- `tests/Sasd.TrainingControl.Application.Tests/Sasd.TrainingControl.Application.Tests.csproj` excludes stale `AppPathServiceTests.cs`.
+- `scripts/cleanup_stale_files.ps1` and `.sh` remove obsolete files after overlay extraction.
+- `docs/testing/030_Build_Fix_2026-07-03_Stale_Test_File.md` documents the issue and fix.
